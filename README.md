@@ -116,6 +116,29 @@ cmake --build .
 
 ---
 
+## Добавление пользовательского алгоритма
+
+1. Создайте новый класс для алгоритма, например `MySort.cpp` / `MySort.h` в папке `src`:
+
+```cpp
+class MySort : public ISortAlgorithm {
+public:
+    std::string getName() const override { return "My Custom Sort"; }
+    void sort(std::vector<int>& array, IObserver* observer) override {
+        // здесь ваша реализация сортировки
+    }
+};
+```
+
+2. Зарегистрируйте алгоритм в реестре в папке `include/pks`:
+
+```cpp
+AlgorithmRegistry registry;
+registry.registerAlgorithm(std::make_shared<MySort>());
+```
+
+3. После этого алгоритм появится в меню выбора алгоритма в `sorting_visualizer.exe` и его можно запускать на любом массиве, включая пользовательский.
+
 ## Советы по использованию
 
 1. Сначала запускайте `unit_tests.exe`, чтобы убедиться в корректности всех функций.
